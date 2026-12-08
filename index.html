@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0f">
+<title>SORRYFLIX</title>
+<style>
+:root{color-scheme:dark;--red:#e50914;--bg:#0d0d0f;--card:#1f1f23;--txt:#fff;--mute:#a7a7ad;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Netflix Sans","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:14px;padding:14px 3.5%;background:linear-gradient(var(--bg) 40%,transparent)}
+.logo{color:var(--red);font-weight:900;font-size:24px;letter-spacing:1px;margin-right:6px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;color:var(--mute);font-weight:600;font-size:15px;font-family:inherit;padding:9px 18px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:#fff;background:#ffffff1a}
+.tab.on{background:#fff;color:#000}
+.sp{margin-left:auto;display:flex;gap:10px;align-items:center}
+.ic{width:38px;height:38px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;font-size:16px}
+.me{background:var(--red);font-weight:800}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hero{margin:6px 3.5% 0;border-radius:22px;min-height:min(62vh,540px);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:clamp(20px,4vw,48px);background:radial-gradient(120% 120% at 85% 10%,#9b0d18 0,#4a0710 38%,#13090b 75%)}
+.hero::after{content:"🎬";position:absolute;right:6%;top:50%;transform:translateY(-55%);font-size:clamp(90px,22vw,260px);opacity:.18}
+.hero>div{position:relative;z-index:2;max-width:560px}
+.so{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:2px;font-size:12px;color:#ffd9dc}
+.so i{display:inline-block;width:10px;height:18px;background:var(--red);border-radius:2px}
+h1{font-size:clamp(50px,11vw,104px);line-height:.95;margin:10px 0 14px;font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{background:#ffffff26;backdrop-filter:blur(8px);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.chip.g{background:#46d36933;color:#7ff0a0}
+.hero p{font-size:clamp(15px,2vw,18px);line-height:1.45;margin:0 0 20px;color:#f1e6e6}
+.btn{border:0;border-radius:99px;padding:13px 26px;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;margin:0 8px 8px 0}
+.btn:hover{filter:brightness(.88)}
+.play{background:#fff;color:#000}.add{background:#ffffff2e;color:#fff}.yes{background:var(--red);color:#fff}
+main{padding-top:26px}
+section{padding:0 3.5%;margin-bottom:30px}
+section[hidden]{display:none}
+h2{font-size:21px;margin:0 0 12px;font-weight:700}
+.track{display:flex;gap:12px;overflow-x:auto;padding:4px 0 14px;scroll-snap-type:x proximity;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.t{flex:0 0 auto;width:min(340px,78vw);aspect-ratio:16/10;border-radius:16px;padding:16px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;scroll-snap-align:start;transition:transform .25s}
+.t:hover,.t:focus-visible{transform:scale(1.04)}
+.t .bd{position:absolute;top:12px;left:12px;background:#000a;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700}
+.t .e{position:absolute;top:12px;right:14px;font-size:32px}
+.t::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#000b)}
+.t b,.t small{position:relative;z-index:2}
+.t b{font-size:19px;line-height:1.1}
+.t small{color:#ddd;font-size:13px;margin-top:4px}
+.v .t{width:min(190px,48vw);aspect-ratio:9/16}
+.prog{position:absolute;left:14px;right:14px;bottom:10px;height:4px;border-radius:4px;background:#ffffff40;z-index:2}.prog i{display:block;height:100%;width:82%;background:var(--red);border-radius:4px}
+.g1{background:linear-gradient(140deg,#c4121c,#3a0509)}.g2{background:linear-gradient(140deg,#2a5a96,#0b1a2e)}.g3{background:linear-gradient(140deg,#8a3a92,#2b0f2e)}.g4{background:linear-gradient(140deg,#d0832a,#4a2a05)}.g5{background:linear-gradient(140deg,#1f8a70,#082a22)}
+footer{padding:30px 4% 60px;color:var(--mute);font-size:13px;text-align:center}
+.modal{position:fixed;inset:0;z-index:70;background:#000c;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex;animation:f .25s}
+@keyframes f{from{opacity:0}}
+.box{background:#1a1a1e;border-radius:22px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+.top2{padding:44px 28px 56px;background:linear-gradient(transparent 40%,#1a1a1e),linear-gradient(140deg,#c4121c,#3a0509)}
+.top2 h3{font-size:32px;margin:0}
+.body{padding:4px 28px 28px;line-height:1.6;color:#ddd}
+.x{float:right;background:#000a;border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;margin:12px}
+.ask{text-align:center}.ask h3{font-size:25px;margin:0 0 18px;color:#fff}
+.splash{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .7s}
+.splash span{color:var(--red);font-weight:900;font-size:clamp(40px,12vw,100px);letter-spacing:4px;animation:z 1.8s ease-out forwards}
+@keyframes z{0%{transform:scale(.6);opacity:0}35%{opacity:1}100%{transform:scale(1.2);opacity:1}}
+.heart{position:fixed;bottom:-30px;z-index:200;font-size:26px;animation:up 3s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.who{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:20px;transition:opacity .5s}
+.who h2{font-size:clamp(28px,6vw,52px);font-weight:500;margin:0}
+.pf{display:flex;flex-wrap:wrap;gap:clamp(14px,3vw,32px);justify-content:center}
+.p{background:none;border:0;color:var(--mute);font-weight:500;font-size:clamp(14px,2vw,18px);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px}
+.av{width:clamp(88px,20vw,150px);aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-size:clamp(40px,9vw,70px);border:3px solid transparent;transition:transform .2s}
+.p:hover,.p:focus-visible{color:#fff}
+.p:hover .av,.p:focus-visible .av{transform:scale(1.08);border-color:#fff}
+.av.add{background:#ffffff14;font-size:clamp(34px,8vw,56px);color:var(--mute)}
+.mg{border:1px solid #666;background:none;color:var(--mute);font-weight:600;font-size:15px;font-family:inherit;padding:10px 24px;border-radius:99px;cursor:pointer}
+.mg:hover{color:#fff;border-color:#fff}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#fff;color:#000;padding:13px 22px;border-radius:99px;font-weight:700;z-index:60;opacity:0;transition:.4s;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+.chip{-webkit-backdrop-filter:blur(8px)}
+.modal{-webkit-backdrop-filter:blur(6px)}
+.box{overscroll-behavior:contain}
+.x{width:44px;height:44px}
+@supports (height:1dvh){.hero{min-height:min(62dvh,540px)}.box{max-height:88dvh}}
+@media (hover:none){.t:hover{transform:none}.p:hover .av{transform:none;border-color:transparent}.btn:hover{filter:none}.tab:hover{background:transparent}.tab.on:hover{background:#fff}}
+@media (max-width:600px){
+nav{gap:8px;padding:10px 3%}
+.logo{font-size:17px;margin-right:2px}
+.tab{padding:9px 13px;font-size:14px}
+.sp .ic:first-child{display:none}
+.ic{width:36px;height:36px}
+.hero{margin:4px 3% 0;border-radius:18px;min-height:56vh;min-height:56svh;padding:20px}
+.btn{padding:13px 22px;font-size:15px}
+.modal{align-items:flex-end;padding:0}
+.box{border-radius:22px 22px 0 0;max-width:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+.top2{padding:34px 22px 46px}
+.body{padding:4px 22px 26px}
+.who{gap:26px}
+}
+@media (prefers-reduced-motion:reduce){.splash span,.heart{animation:none}.t{transition:none}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash"><span>SORRYFLIX</span></div>
+
+<div class="who" id="who">
+  <h2>Who’s watching?</h2>
+  <div class="pf" id="pf"></div>
+  <button class="mg" id="mg">Manage Profiles</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<nav>
+  <div class="logo">SORRYFLIX</div>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-f="home">Home</button>
+    <button class="tab" data-f="shows">Shows</button>
+    <button class="tab" data-f="movies">Movies</button>
+    <button class="tab" data-f="my">My Sorryflix</button>
+  </div>
+  <div class="sp"><div class="ic" aria-hidden="true">🔍</div><div class="ic me" id="me">S</div></div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="so"><i></i>SORRYFLIX ORIGINAL</div>
+    <h1>I’m Sorry</h1>
+    <div class="chips"><span class="chip g">98% match</span><span class="chip">#1 in Apologies Today</span><span class="chip">Season 1</span><span class="chip">HD</span></div>
+    <p>A guy messes up. A friend who has seen every great movie ever made watches him try to earn his way back. Will she forgive him in the finale?</p>
+    <button class="btn play" id="play">▶ Play</button><button class="btn add" id="more">＋ My List</button>
+  </div>
+</header>
+
+<main>
+<section data-s="home shows">
+  <h2>Reasons I’m Sorry</h2>
+  <div class="track">
+    <div class="t g1" tabindex="0" data-t="I was wrong." data-d="No excuses and no plot twists. I hurt you, and that’s on me."><span class="bd">New</span><span class="e">💔</span><b>Episode 1: I Messed Up</b><small>45 min · Drama</small></div>
+    <div class="t g2" tabindex="0" data-t="I should have listened." data-d="You told me what mattered to you and I didn’t hear it. I’m listening now."><span class="bd">#1 in Honesty</span><span class="e">🎧</span><b>The Silent Treatment (Mine)</b><small>38 min · Thriller</small></div>
+    <div class="t g3" tabindex="0" data-t="You deserved better." data-d="You’re always there for me. The least I can do is be there properly for you."><span class="bd">Critics’ Pick</span><span class="e">🎭</span><b>The Worst Take Ever</b><small>52 min · Tragedy</small></div>
+    <div class="t g4" tabindex="0" data-t="I didn’t think." data-d="I let my ego direct the scene instead of using my head. Bad directing, wrong call."><span class="bd">Trending</span><span class="e">🎬</span><b>Bad Director</b><small>41 min · Comedy of Errors</small></div>
+  </div>
+</section>
+
+<section data-s="home movies">
+  <h2>My Promises · Season 2 Preview</h2>
+  <div class="track">
+    <div class="t g2" tabindex="0" data-t="I’ll listen first." data-d="Before I react, I’ll hear you out. Full attention, phone down."><span class="bd">Coming soon</span><span class="e">👂</span><b>Listen First</b><small>Promise</small></div>
+    <div class="t g3" tabindex="0" data-t="Your pick, every time." data-d="You choose the movie for the next 10 movie nights. No arguing, no veto."><span class="bd">Award Winner</span><span class="e">🎞️</span><b>Your Pick, 10 Nights</b><small>Promise</small></div>
+    <div class="t g4" tabindex="0" data-t="Snacks are on me." data-d="Popcorn, your favorite drink, and the good snacks. All handled."><span class="bd">New</span><span class="e">🍫</span><b>Snacks Are On Me</b><small>Promise</small></div>
+    <div class="t g5" tabindex="0" data-t="No spoilers. Ever." data-d="I will not talk through the film. I will not guess the ending out loud."><span class="bd">#1 in Movie Nights</span><span class="e">🤫</span><b>Zero Spoilers</b><small>Promise</small></div>
+  </div>
+</section>
+
+<section data-s="home my">
+  <h2>Continue Watching: Our Friendship</h2>
+  <div class="track">
+    <div class="t g1" tabindex="0" data-t="Our Friendship, Season 1" data-d="I want to keep this show running, and I want to do my part better."><span class="bd">82% watched</span><span class="e">🍿</span><b>Our Friendship</b><small>Don’t cancel it</small><div class="prog"><i></i></div></div>
+  </div>
+</section>
+<section data-s="home my">
+  <h2>Bonus Content</h2>
+  <div class="track">
+    <a class="t g4" href="https://drive.google.com/drive/folders/17pnsYkLFj4X-q7Ay85k8bKAEDp9h-NY9?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;color:#fff"><span class="bd">Special</span><span class="e">🎁</span><b>A Little Gift For You</b><small>Tap to open</small></a>
+  </div>
+</section>
+</main>
+
+<footer>This is not a real streaming service. It’s just one friend saying sorry. 🍿</footer>
+<div class="modal" id="m"><div class="box" id="box"></div></div>
+
+<script>
+var HER = "friend";          // change to her name or nickname
+var ME  = "Me";              // change to your name
+var GIFT = "https://drive.google.com/drive/folders/17pnsYkLFj4X-q7Ay85k8bKAEDp9h-NY9?usp=sharing";              // gift link
+var m = document.getElementById("m"), box = document.getElementById("box");
+function open_(h){box.innerHTML = h; m.classList.add("on");}
+function close_(){m.classList.remove("on");}
+m.addEventListener("click", function(e){ if(e.target === m) close_(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") close_(); });
+function card(t, d){ open_('<button class="x" aria-label="Close" onclick="close_()">✕</button><div class="top2"><h3>'+t+'</h3></div><div class="body">'+d+'</div>'); }
+document.querySelectorAll(".t").forEach(function(c){
+  c.addEventListener("click", function(e){ if(c.tagName==="A") return; card(c.dataset.t, c.dataset.d); });
+  c.addEventListener("keydown", function(e){ if(c.tagName==="A") return; if(e.key === "Enter") card(c.dataset.t, c.dataset.d); });
+});
+document.querySelectorAll(".tab").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".tab").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    document.querySelectorAll("main section").forEach(function(s){ s.hidden = s.dataset.s.split(" ").indexOf(b.dataset.f) < 0; });
+  });
+});
+document.getElementById("more").onclick = function(){ card("Added to My List", "Starring you, the toughest critic I know. Directed by me, who just learned a lesson. Rated for friends, not for fights."); };
+document.getElementById("me").onclick = function(){ card("Who’s watching?", "Just you, "+HER+". Pick something good."); };
+document.getElementById("play").onclick = function(){
+  open_('<button class="x" aria-label="Close" onclick="close_()">✕</button><div class="top2"><h3>The Apology</h3></div><div class="body"><p>Dear '+HER+',</p><p>I’m sorry. I know you’ve seen a thousand dramatic apologies on screen, so I’ll skip the rain and the slow-motion run through the airport.</p><p>I was wrong, I’m not going to argue my way out of it, and I hate that I hurt you. You matter more to me than winning any argument.</p><p>Our friendship matters to me, and I’d love a chance at a better sequel.</p><p>Your friend,<br>'+ME+'</p><div class="ask"><button class="btn yes" id="next">Continue ▶</button></div></div>');
+  document.getElementById("next").onclick = still;
+};
+function still(){
+  open_('<div class="body ask" style="padding:50px 24px"><h3>Are you still watching… or are you still mad? 🥺</h3><button class="btn yes" id="yes">Yes, I forgive you</button><button class="btn add" id="no">Give me more time</button></div>');
+  var yes = document.getElementById("yes"), no = document.getElementById("no");
+  function dodge(){ no.style.transform = "translate("+(Math.random()*160-80)+"px,"+(Math.random()*60-30)+"px)"; }
+  no.addEventListener("mouseover", dodge); no.addEventListener("click", dodge); no.addEventListener("touchstart", function(e){e.preventDefault(); dodge();});
+  yes.onclick = function(){
+    box.innerHTML = '<div class="body ask" style="padding:60px 24px"><h3>🏆 Forgiven. Best finale ever.</h3><p>Renewed for Season 2. Movie night is on me.</p><a class="btn yes" style="display:inline-block;text-decoration:none" href="'+(GIFT||"#")+'" target="_blank" rel="noopener" onclick="if(!GIFT)say(\'Gift link not added yet\')">🎁 Claim your gift</a><br><button class="btn add" onclick="close_()">Back to browse</button></div>';
+    for(var i=0;i<28;i++){ (function(i){ setTimeout(function(){
+      var h = document.createElement("div"); h.className="heart"; h.textContent = ["🍿","🎬","⭐","🎞️"][i%4];
+      h.style.left = Math.random()*100+"vw"; document.body.appendChild(h); setTimeout(function(){h.remove();},3200);
+    }, i*90); })(i); }
+  };
+}
+var toast = document.getElementById("toast");
+function say(t){ toast.textContent = t; toast.classList.add("on"); setTimeout(function(){ toast.classList.remove("on"); }, 3200); }
+var profiles = [[HER,"🍿","g1"]];
+var pf = document.getElementById("pf"), who = document.getElementById("who");
+profiles.forEach(function(p){
+  var b = document.createElement("button"); b.className = "p";
+  b.innerHTML = '<div class="av '+p[2]+'">'+p[1]+'</div><span></span>';
+  b.lastChild.textContent = p[0];
+  b.onclick = function(){
+    document.getElementById("me").textContent = p[0].charAt(0).toUpperCase();
+    who.style.opacity = 0; setTimeout(function(){ who.style.display = "none"; say("Welcome back, "+p[0]+" 🍿 Someone has something to say."); }, 500);
+  };
+  pf.appendChild(b);
+});
+document.getElementById("mg").onclick = function(){ say("Nice try. Just pick a profile."); };
+setTimeout(function(){ var s = document.getElementById("splash"); s.style.opacity = 0; setTimeout(function(){ s.style.display="none"; }, 700); }, 1800);
+</script>
+</body>
+</html>
